@@ -33,7 +33,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
 .top h3{margin:0;font-size:22px;letter-spacing:-.01em}
-.top small{display:block;font-size:15px;color:var(--pm);font-weight:400}.top.fix{position:sticky;top:-6px;z-index:6;background:var(--pbg);margin:-6px -20px 0;padding:6px 20px 10px;transition:box-shadow .15s}.top.fix.stuck{box-shadow:0 1px 0 var(--pl),0 6px 12px -10px rgba(30,30,70,.25)}.pisosel{display:flex;align-items:center;gap:4px;padding:0;background:none;border:0;color:var(--pink);text-align:left}.pisosel .ic{width:18px;height:18px;color:var(--pm);margin-top:2px}.piso-op{display:flex;align-items:center;gap:12px;padding:12px 14px}.piso-op+.piso-op{border-top:1px solid var(--pl)}.piso-op .n{flex:1;font-weight:600}.piso-op .n small{display:block;font-weight:400;font-size:15px;color:var(--pm)}.piso-op.off{opacity:.5}.srch{position:relative;display:flex;align-items:center;margin:6px 0}.srch input{width:100%;height:48px;border:1px solid var(--pl);border-radius:13px;background:#fff;padding:0 40px 0 40px;font-size:17px;color:var(--pink);-webkit-appearance:none;appearance:none}.srch input::-webkit-search-cancel-button{display:none}.srch input::placeholder{color:#9A9DB0}.srch input:focus{outline:2px solid var(--b);outline-offset:-1px;border-color:transparent}.srch .ic-s{position:absolute;left:13px;display:flex;color:var(--pm);pointer-events:none}.srch .ic-s .ic{width:18px;height:18px}.srch .clr{position:absolute;right:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--pm);background:none;border:0}.srch .clr .ic{width:16px;height:16px}.tag.soon{background:#FDF3E3;color:#8F5F10}
+.top small{display:block;font-size:15px;color:var(--pm);font-weight:400}.top.fix{position:sticky;top:-6px;z-index:6;background:var(--pbg);margin:-6px -20px 0;padding:6px 20px 10px;transition:box-shadow .15s}.top.fix.stuck{box-shadow:0 1px 0 var(--pl),0 6px 12px -10px rgba(30,30,70,.25)}.pisosel{display:flex;align-items:center;gap:4px;padding:0;background:none;border:0;color:var(--pink);text-align:left}.pisosel .ic{width:18px;height:18px;color:var(--pm);margin-top:2px}.piso-op{display:flex;align-items:center;gap:12px;padding:12px 14px}.piso-op+.piso-op{border-top:1px solid var(--pl)}.piso-op .n{flex:1;font-weight:600}.piso-op .n small{display:block;font-weight:400;font-size:15px;color:var(--pm)}.piso-op.off{opacity:.5}.srch{position:relative;display:flex;align-items:center;margin:14px 0}.srch input{width:100%;height:48px;border:1px solid var(--pl);border-radius:13px;background:#fff;padding:0 40px 0 40px;font-size:17px;color:var(--pink);-webkit-appearance:none;appearance:none}.srch input::-webkit-search-cancel-button{display:none}.srch input::placeholder{color:#9A9DB0}.srch input:focus{outline:2px solid var(--b);outline-offset:-1px;border-color:transparent}.srch .ic-s{position:absolute;left:13px;display:flex;color:var(--pm);pointer-events:none}.srch .ic-s .ic{width:18px;height:18px}.srch .clr{position:absolute;right:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--pm);background:none;border:0}.srch .clr .ic{width:16px;height:16px}.tag.soon{background:#FDF3E3;color:#8F5F10}
 .ib{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--pl);display:flex;align-items:center;justify-content:center;color:var(--pink);flex:none}
 .card{background:#fff;border-radius:18px;padding:16px;border:1px solid var(--pl)}
 .lbl{font-size:15px;color:var(--pm)}
@@ -74,7 +74,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .gasto p{grid-column:2;margin:0;font-size:15px;line-height:1.3;color:var(--pm)}
 .gasto .btn{grid-column:3;grid-row:1/3;align-self:center;background:#fff;color:var(--b);height:40px;padding:0 12px;font-size:15px}
 .gasto .x{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:rgba(28,30,46,.5);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--pbg);z-index:2}
-.gasto .x .ic{width:14px;height:14px;stroke-width:2.4}
+.gasto .x .ic,.aviso .x .ic{width:14px;height:14px;stroke-width:2.4}
 .alerts{position:relative;padding-top:4px}
 .alerts .gasto.fr{z-index:3;touch-action:pan-y;user-select:none;transition:transform .25s ease,opacity .25s ease}
 .alerts .gasto.fr.drag{transition:none}
@@ -157,6 +157,27 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .repd>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .repd .av{width:24px;height:24px;font-size:11px}
 
+/* v86: alertas con cruz en el aviso del agua, pagos por confirmar, compañeros anteriores, foto, pantallas apiladas */
+.aviso{position:relative}
+.aviso .x{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:rgba(28,30,46,.5);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--pbg);z-index:2;border:0;padding:0;cursor:pointer}
+.tag.cf,.st.cf{background:#FDF3E3;color:#8F5F10}
+.cl2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ant-t{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border:0;background:none;font:inherit;font-weight:500;color:var(--pink);cursor:pointer;text-align:left}
+.ant-t .ic{transition:transform .2s}
+.ant-t.on .down{transform:rotate(180deg)}
+.ava{position:relative;flex:none;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.ava .badge{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.ava .badge .ic{width:15px;height:15px}
+.opt-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;border-bottom:1px solid var(--pl);background:none;font:inherit;font-size:17px;font-weight:500;color:var(--pink);text-align:left;cursor:pointer}
+.opt-row:last-child{border-bottom:0}
+.pr.off{opacity:.55;cursor:default}
+.scr.pushin{animation:pushin .28s cubic-bezier(.2,.8,.2,1)}
+.scr.popin{animation:popin .28s cubic-bezier(.2,.8,.2,1)}
+.scr.swback{transition:transform .22s ease}
+.scr[data-backswipe]{touch-action:pan-y;background:var(--pbg)}
+@keyframes pushin{from{transform:translateX(100%)}to{transform:none}}
+@keyframes popin{from{transform:translateX(-30%);opacity:.6}to{transform:none;opacity:1}}
+
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
 .ph{width:100%;max-width:430px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none}
@@ -200,6 +221,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20 16l-5-5-9 8"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
 <symbol id="i-sb" viewBox="0 0 66 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1E2E"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1C1E2E"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1C1E2E"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1C1E2E"/><rect x="38" y=".5" width="24" height="11" rx="3.5" fill="none" stroke="#1C1E2E" stroke-opacity=".4"/><rect x="40" y="2.5" width="18" height="7" rx="2" fill="#1C1E2E"/><rect x="63.5" y="4" width="1.6" height="4" rx=".8" fill="#1C1E2E" fill-opacity=".4"/></symbol>
 </svg>
