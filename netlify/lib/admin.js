@@ -2,19 +2,23 @@
 // Credenciales: variables de entorno de Netlify FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL y FIREBASE_PRIVATE_KEY.
 const admin = require('firebase-admin');
 
-if (!admin.apps.length) {
+// Se inicia al primer uso y, si las credenciales fallan, se devuelve el motivo en vez de romper la función (error 502)
+let initErr = null;
+function init() {
+  if (admin.apps.length) return;
   const projectId = process.env.FIREBASE_PROJECT_ID;
   // En las pruebas locales con emuladores no hace falta clave
-  if (process.env.FIRESTORE_EMULATOR_HOST) admin.initializeApp({ projectId: projectId || 'pisoclaro-v1' });
-  else
-    admin.initializeApp({
-      credential: admin.credential.cert({
-        projectId,
-        clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        // Netlify guarda los saltos de línea como «\n» literales: los convertimos en saltos reales
-        privateKey: (process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\n/g, '\n').replace(/^"|"$/g, ''),
-      }),
-    });
+  if (process.env.FIRESTORE_EMULATOR_HOST) return void admin.initializeApp({ projectId: projectId || 'pisoclaro-v1' });
+  const faltan = ['FIREBASE_PROJECT_ID', 'FIREBASE_CLIENT_EMAIL', 'FIREBASE_PRIVATE_KEY'].filter((k) => !process.env[k]);
+  if (faltan.length) throw Object.assign(new Error('Faltan variables en Netlify: ' + faltan.join(', ')), { code: 'config' });
+  admin.initializeApp({
+    credential: admin.credential.cert({
+      projectId,
+      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+      // Netlify guarda los saltos de línea como «\n» literales: los convertimos en saltos reales
+      privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n').replace(/^"|"$/g, ''),
+    }),
+  });
 }
 
 const json = (statusCode, body) => ({
@@ -43,4 +47,21 @@ function body(event) {
   }
 }
 
-module.exports = { admin, json, caller, body };
+// Envuelve cada función: inicia Firebase Admin y, si algo falla, responde con el motivo (lo muestra la app)
+const handler = (fn) => async (event) => {
+  try {
+    if (initErr) throw initErr;
+    try {
+      init();
+    } catch (e) {
+      initErr = e;
+      throw e;
+    }
+    return await fn(event);
+  } catch (e) {
+    console.error(e);
+    return json(500, { error: 'Servidor: ' + String((e && e.message) || e).slice(0, 200), code: (e && e.code) || 'server' });
+  }
+};
+
+module.exports = { admin, json, caller, body, handler };

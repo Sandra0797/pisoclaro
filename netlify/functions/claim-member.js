@@ -3,9 +3,9 @@
 // Un invitado que entra con el código del piso se queda con un «miembro sin cuenta» que había añadido
 // quien administra. Devuelve un token para iniciar sesión como ese miembro: así hereda todos sus gastos,
 // pagos, días fuera y saldo sin copiar ni duplicar nada.
-const { admin, json, caller, body } = require('../lib/admin');
+const { admin, json, caller, body, handler } = require('../lib/admin');
 
-exports.handler = async (event) => {
+exports.handler = handler(async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Usa POST' });
   const me = await caller(event);
   if (!me) return json(401, { error: 'Sin sesión', code: 'unauthenticated' });
@@ -56,4 +56,4 @@ exports.handler = async (event) => {
     await admin.auth().deleteUser(me.uid).catch(() => {});
   }
   return json(200, { token });
-};
+});

@@ -3,9 +3,9 @@
 // La última persona de un piso sale y el piso se borra entero: gastos, días fuera, pagos, recordatorios,
 // actividad, compañeros anteriores y el código de invitación. No se puede recuperar.
 // Seguridad: solo si quien llama es miembro y no queda nadie más (los miembros sin cuenta no cuentan).
-const { admin, json, caller, body } = require('../lib/admin');
+const { admin, json, caller, body, handler } = require('../lib/admin');
 
-exports.handler = async (event) => {
+exports.handler = handler(async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Usa POST' });
   const me = await caller(event);
   if (!me) return json(401, { error: 'Sin sesión', code: 'unauthenticated' });
@@ -33,4 +33,4 @@ exports.handler = async (event) => {
     return json(500, { error: 'No se ha podido borrar el piso' });
   }
   return json(200, { ok: true });
-};
+});

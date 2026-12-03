@@ -6,6 +6,8 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+  # firebase-admin se instala tal cual (no se empaqueta): empaquetarlo rompe sus módulos internos (error 502)
+  external_node_modules = ["firebase-admin"]
 
 # Los service workers y la app se revisan siempre, para que las actualizaciones lleguen al momento
 [[headers]]

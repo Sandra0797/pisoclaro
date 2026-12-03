@@ -2,7 +2,7 @@
 // Cuerpo: { targetUserIds: [uid], title, message, url }
 // Envía una notificación push real (Android e iOS) a los móviles de esas personas con Firebase Cloud Messaging.
 // Seguridad: solo puede enviarla alguien con sesión iniciada, y solo a personas de su mismo piso.
-const { admin, json, caller, body } = require('../lib/admin');
+const { admin, json, caller, body, handler } = require('../lib/admin');
 
 const MALOS = new Set([
   'messaging/registration-token-not-registered',
@@ -10,7 +10,12 @@ const MALOS = new Set([
   'messaging/invalid-argument',
 ]);
 
-exports.handler = async (event) => {
+exports.handler = handler(async (event) => {
+  // Abrir esta dirección en el navegador sirve para comprobar que la función y las credenciales funcionan
+  if (event.httpMethod === 'GET') {
+    await admin.firestore().doc('pisos/_prueba').get();
+    return json(200, { ok: true, mensaje: 'La función de avisos funciona y conecta con Firebase.' });
+  }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Usa POST' });
   const me = await caller(event);
   if (!me) return json(401, { error: 'Sin sesión', code: 'unauthenticated' });
@@ -77,4 +82,4 @@ exports.handler = async (event) => {
     ),
   );
   return json(200, { sent, failed });
-};
+});
