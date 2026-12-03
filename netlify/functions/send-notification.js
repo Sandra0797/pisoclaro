@@ -13,8 +13,34 @@ const MALOS = new Set([
 exports.handler = handler(async (event) => {
   // Abrir esta dirección en el navegador sirve para comprobar que la función y las credenciales funcionan
   if (event.httpMethod === 'GET') {
-    await admin.firestore().doc('pisos/_prueba').get();
-    return json(200, { ok: true, mensaje: 'La función de avisos funciona y conecta con Firebase.' });
+    const pid = process.env.FIREBASE_PROJECT_ID || '';
+    const mail = process.env.FIREBASE_CLIENT_EMAIL || '';
+    const key = (process.env.FIREBASE_PRIVATE_KEY || '').replace(/\\n/g, '\n').replace(/^"|"$/g, '');
+    const r = {
+      proyecto: pid,
+      correoDelProyecto: mail.endsWith('@' + pid + '.iam.gserviceaccount.com'),
+      claveConFormato: key.includes('-----BEGIN PRIVATE KEY-----') && key.includes('-----END PRIVATE KEY-----'),
+    };
+    // 1) ¿Google acepta la clave? 2) ¿Firestore acepta la sesión?
+    try {
+      await admin.app().options.credential.getAccessToken();
+      r.claveAceptada = true;
+    } catch (e) {
+      r.claveAceptada = false;
+      r.errorClave = String((e && e.message) || e).slice(0, 300);
+    }
+    try {
+      await admin.firestore().doc('pisos/_prueba').get();
+      r.firestore = true;
+    } catch (e) {
+      r.firestore = false;
+      r.errorFirestore = String((e && e.message) || e).slice(0, 300);
+    }
+    r.ok = r.claveAceptada && r.firestore;
+    r.mensaje = r.ok
+      ? 'La función de avisos funciona y conecta con Firebase.'
+      : 'Las credenciales de Firebase en Netlify no son válidas: genera una clave nueva y cámbiala en Netlify.';
+    return json(r.ok ? 200 : 500, r);
   }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Usa POST' });
   const me = await caller(event);
