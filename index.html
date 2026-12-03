@@ -1616,10 +1616,101 @@ button.avs {
   display: inline-block;
 }
 
+/* ===== Sincronizado con el prototipo v129–v147 (3 dic) ===== */
+.scr > * {
+  flex-shrink: 0;
+}
+.scr > .top.app > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.pisosel {
+  max-width: 100%;
+}
+.pisosel h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.ava .badge {
+  background: #dce3fb;
+  color: var(--b);
+}
+.stp .dayin {
+  width: 34px;
+  height: 40px;
+  border: 0;
+  background: none;
+  text-align: center;
+  font:
+    600 17px Inter,
+    system-ui,
+    sans-serif;
+  color: var(--pink);
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 6px;
+}
+.stp .dayin:focus {
+  outline: 2px solid var(--b);
+  outline-offset: -2px;
+}
+.card:has(> p.p:only-child) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 !important;
+}
+.card > p.p:only-child {
+  padding: 0 !important;
+  margin: 0;
+}
+.zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(28, 30, 46, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: dimin 0.2s ease;
+}
+.zoom .zx {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zoom .av {
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+}
+.nfoot > .er {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--err);
+  font-weight: 500;
+}
+
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
 .ph{width:100%;max-width:430px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none}
-.scr{top:0;padding-top:max(12px,env(safe-area-inset-top,0px));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scr{top:env(safe-area-inset-top,0px);padding-top:8px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--pbg);z-index:6;pointer-events:none}
+.splash{top:calc(-1 * env(safe-area-inset-top,0px))}
+.top.fix,.top.fix *{-webkit-font-smoothing:antialiased}
 .tabs{height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
 .fab{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .fade{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
@@ -1629,7 +1720,8 @@ button.avs {
 .scr.nv{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .scr[style*="padding-bottom:0"]{padding-bottom:0}
 /* Con el teclado abierto la app ocupa solo la parte visible: «Registrar gasto» queda justo encima del teclado */
-.ph{height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);transform:translateY(var(--vvt,0px))}
+.ph{height:var(--vvh,100dvh);max-height:var(--vvh,100dvh)}
+.ph.kbo{transform:translateY(var(--vvt,0px))}
 .nfoot{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
 .ph.kbo .nfoot{padding-bottom:12px}
 .ph.kbo .tabs,.ph.kbo .fab,.ph.kbo .fade{display:none}
