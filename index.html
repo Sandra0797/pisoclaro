@@ -1841,6 +1841,193 @@ button.avs {
   border-bottom: 0;
 }
 
+/* 1.0.18 (prototipo v167–v181) */
+.st.ok {
+  background: #eeeef4;
+  color: var(--pm);
+}
+.cat.n {
+  background: #eeeef4;
+  color: var(--pm);
+}
+.toast > span {
+  flex: 1;
+  min-width: 0;
+}
+.toast > button {
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 12px;
+  margin: -8px -8px -8px 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.toast > button:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+.cdim {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 30, 46, 0.42);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: dimin 0.2s ease;
+}
+.cdlg {
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px 20px 16px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  box-shadow: 0 20px 50px -20px rgba(30, 30, 70, 0.45);
+  animation: popd 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cdlg .cat {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  margin: 0 auto;
+}
+.cdlg .cat .ic {
+  width: 28px;
+  height: 28px;
+}
+.cdlg h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.cdlg p {
+  margin: -8px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--pm);
+}
+.cdlg .bt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cdlg .btn.tx {
+  background: none;
+  color: var(--b);
+}
+@keyframes popd {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dimin {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fsel {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--pl);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--pink);
+  margin: -4px 0 12px;
+  text-align: left;
+}
+.fsel .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--pm);
+  flex: none;
+}
+.fsel > span:not(.av) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fsel.on {
+  background: #eaeffe;
+  border: 1.5px solid var(--b);
+  color: var(--b);
+}
+.fsel.on .ic {
+  color: var(--b);
+}
+.mfo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 17px;
+  text-align: left;
+  border: 1.5px solid transparent;
+}
+.mfo > span:not(.av):not(.ui) {
+  flex: 1;
+}
+.mfo .ic {
+  color: var(--b);
+  flex: none;
+}
+.mfo.on {
+  background: #eaeffe;
+  border-color: var(--b);
+  color: var(--b);
+  font-weight: 600;
+}
+.mfo .av {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+.mfo .ui {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eeeef4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.mfo .ui .ic {
+  color: var(--pm);
+  width: 18px;
+  height: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cdlg,
+  .cdim {
+    animation: none;
+  }
+}
+
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
 .ph{width:100%;max-width:430px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none}
