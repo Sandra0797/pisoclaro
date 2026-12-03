@@ -1766,6 +1766,80 @@ button.avs {
     animation: none;
   }
 }
+/* 1.0.15: banner «Activar avisos en el móvil» (Inicio), con los tokens de tarjeta y botón secundario */
+.pushb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--pl);
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+.pushb .n {
+  flex: 1;
+}
+.pushb .n b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pushb .n small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--pm);
+  margin-top: 2px;
+}
+.pushb .btn.sm {
+  flex: none;
+}
+.pushb .x {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(28, 30, 46, 0.5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px var(--pbg);
+}
+.pushb .x .ic {
+  width: 14px;
+  height: 14px;
+}
+/* 1.0.15: «No lo he recibido» (reclamar un pago marcado), discreto bajo el movimiento */
+.rcl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--pm);
+}
+.rcl .lnk {
+  font-size: 15px;
+  min-height: 40px;
+  padding: 0 4px;
+  margin-right: -4px;
+}
+.mv + .rcl {
+  margin: -8px 0 0 50px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pl);
+}
+.mv:has(+ .rcl) {
+  border-bottom: 0;
+}
 
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
