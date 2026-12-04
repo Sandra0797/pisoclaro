@@ -88,7 +88,7 @@ exports.handler = handler(async (event) => {
       data: { title, body: message, url: path },
       webpush: {
         headers: { Urgency: 'high', TTL: String(60 * 60 * 24 * 3) },
-        notification: { icon: '/icons/icon-192.png', badge: '/icons/icon-192.png' },
+        notification: { icon: '/icons/icon-192.png', badge: '/icons/badge-96.png' },
         fcmOptions: { link },
       },
     });

@@ -12,7 +12,8 @@ self.addEventListener('push', (e) => {
   e.waitUntil(self.registration.showNotification(title, {
     body,
     icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    // Android pinta este icono en la barra de estado solo con la silueta (blanco sobre transparente)
+    badge: '/icons/badge-96.png',
     tag: d.tag || undefined,
     data: { url },
   }));

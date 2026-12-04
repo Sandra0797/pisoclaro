@@ -1,6 +1,6 @@
 {
   "name": "pisoclaro",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "private": true,
   "description": "PisoClaro (PWA). Netlify instala firebase-admin para las funciones de netlify/functions.",
   "dependencies": {
