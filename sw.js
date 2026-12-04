@@ -2,7 +2,7 @@
 // y recibe los avisos push (firebase-messaging-sw.js).
 // Los datos (Firestore) no pasan por aquí: los gestiona el SDK de Firebase.
 importScripts('/firebase-messaging-sw.js');
-const CACHE = 'pisoclaro-v17';
+const CACHE = 'pisoclaro-v19';
 const SHELL = ['/', '/index.html', '/app.js', '/firebase-config.js', '/firebase-messaging-sw.js', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/badge-96.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
