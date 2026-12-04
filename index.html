@@ -2028,6 +2028,21 @@ button.avs {
   }
 }
 
+/* 1.0.22 (prototipo v182–v192) */
+.mvt { min-width: 0; }
+.mvh { display: flex !important; align-items: flex-start; }
+.mvh > span:first-child { flex: 0 1 auto; min-width: 0; }
+.mvh > .tag { flex: none; margin-top: 2px; }
+.mvc { font-size: 15px; line-height: 1.4; color: var(--pink); margin: 1px 0 2px; }
+.av.avm { background: #EEEEF4; color: var(--pm); font-size: 13px; font-weight: 600; letter-spacing: -.02em; }
+.card .avs .av { border-color: #fff; }
+.sfoot { position: sticky; bottom: -40px; margin: 0 -20px -40px; padding: 12px 20px 40px; background: #fff; display: flex; flex-direction: column; gap: 12px; z-index: 2; }
+.sech { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; text-align: left; color: var(--pink); }
+.sech > span:first-child { flex: 1; }
+.sech .fold { width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--pm); flex: none; }
+.sech .fold .ic { transition: transform .2s; }
+.sech[aria-expanded="true"] .fold .ic { transform: rotate(180deg); }
+
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
 .ph{width:100%;max-width:430px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none}
