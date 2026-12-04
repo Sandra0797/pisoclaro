@@ -2043,6 +2043,21 @@ button.avs {
 .sech .fold .ic { transition: transform .2s; }
 .sech[aria-expanded="true"] .fold .ic { transform: rotate(180deg); }
 
+/* 1.0.26 · Nuevo gasto «Entre quién se reparte»: chips de persona (seleccionado = azul suave + borde azul) */
+.pts { display: flex; flex-direction: column; gap: 8px; }
+.pts .flbl { margin: 0; }
+.chip.pch { padding: 0 14px 0 4px; height: 40px; border-radius: 20px; max-width: 100%; }
+.chip.pch .av { width: 30px; height: 30px; font-size: 13px; }
+.chip.pch > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.chip.pch:not(.on) { color: var(--pm); }
+.chip.pch:not(.on) .av { opacity: .4; filter: grayscale(1); }
+/* Aviso neutro «Sin avisos activados» */
+.npush { display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pm); }
+.npush .ic { width: 14px; height: 14px; flex: none; }
+.nbox { display: flex; gap: 12px; align-items: flex-start; background: #EEEEF4; border-radius: 16px; padding: 12px 16px; font-size: 15px; line-height: 22px; color: var(--pink); }
+.nbox .ic { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--pm); }
+.pr .n .npush { margin-top: 2px; }
+
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
 .ph{width:100%;max-width:430px;height:100vh;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;box-shadow:none}
@@ -2085,7 +2100,7 @@ button.avs {
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9a12.5 12.5 0 0 1 17 0M6.8 12.6a7.6 7.6 0 0 1 10.4 0M9.9 16.1a3 3 0 0 1 4.2 0"/><circle cx="12" cy="19.3" r=".6"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 1.6-4.8 3-6 0 2 1 3 2 3 0-3 0-5 1-8z"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 12v4M15 12v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 12v4M15 12v4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-belloff" viewBox="0 0 24 24"><path d="M8.5 6.2A6 6 0 0 1 18 11v4M18 18H4.5L6 16v-5a6 6 0 0 1 .4-2.1"/><path d="M10 20.5a2 2 0 0 0 4 0M3.5 3.5l17 17"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
