@@ -1,1 +1,19 @@
-{"name":"pisoclaro","version":"1.0.27","private":true,"description":"PisoClaro (PWA). Netlify instala firebase-admin para las funciones de netlify/functions.","dependencies":{"firebase-admin":"^13.6.0"}}
+{
+  "name": "pisoclaro",
+  "version": "1.0.27",
+  "description": "PisoClaro MVP conectado a Firebase (PWA)",
+  "scripts": {
+    "build": "node build.mjs",
+    "emuladores": "firebase emulators:start",
+    "deploy": "node build.mjs && firebase deploy --only hosting,firestore"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^13.6.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.37.0"
+  },
+  "private": true
+}
