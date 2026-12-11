@@ -26,7 +26,7 @@ self.addEventListener('push', (e) => {
     const mas = lista.length - 1;
     await self.registration.showNotification(title, {
       body: mas ? `${body}\n+ ${mas} ${mas === 1 ? 'aviso más' : 'avisos más'} de PisoClaro` : body,
-      icon: '/icons/icon-192.png',
+      icon: '/icons/icon-192.png?v=3',
       // Android pinta este icono en la barra de estado solo con la silueta (blanco sobre transparente)
       badge: '/icons/badge-96.png',
       tag: 'pisoclaro',
