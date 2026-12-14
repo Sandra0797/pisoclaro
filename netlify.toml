@@ -3,6 +3,13 @@
   publish = "."
   command = ""
 
+# La clave web de Firebase (AIza…) es pública por diseño (va en el navegador y la protegen las reglas
+# de Firestore). Solo se excluye ESE valor del escáner de secretos de Netlify, y la carpeta node_modules
+# que Netlify instala para las funciones. El resto del escaneo de secretos sigue activo.
+[build.environment]
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyAVixk2Ah1tso2wgQ0EiftCz72gsY1NNHQ"
+  SECRETS_SCAN_OMIT_PATHS = "node_modules/**"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
