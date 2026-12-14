@@ -1,6 +1,6 @@
 {
   "name": "pisoclaro",
-  "version": "1.0.27",
+  "version": "1.0.31",
   "description": "PisoClaro MVP conectado a Firebase (PWA)",
   "scripts": {
     "build": "node build.mjs",
