@@ -39,6 +39,7 @@ exports.handler = handler(async (event) => {
         tel: '',
         foto: '',
         pisoId: pRef.id,
+        pisos: [pRef.id],
         ocultas: [],
         isGuest: true,
         createdAt: FV.serverTimestamp(),

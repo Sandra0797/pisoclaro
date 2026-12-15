@@ -27,7 +27,7 @@ exports.handler = handler(async (event) => {
     const code = p.get('code');
     await db.recursiveDelete(pRef);
     if (code) await db.doc(`codes/${code}`).delete().catch(() => {});
-    await db.doc(`users/${me.uid}`).set({ pisoId: null }, { merge: true });
+    await db.doc(`users/${me.uid}`).set({ pisoId: null, pisos: admin.firestore.FieldValue.arrayRemove(pisoId) }, { merge: true });
   } catch (e) {
     console.error(e);
     return json(500, { error: 'No se ha podido borrar el piso' });

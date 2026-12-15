@@ -302,6 +302,7 @@ h3 {
 .sec {
   font-size: 17px;
   font-weight: 600;
+  line-height: 24px;
 }
 .amt {
   font-weight: 700;
@@ -2117,6 +2118,15 @@ button.avs {
 .h1,.splash .wm{line-height:38px!important}
 .gasto>b,.sheet .code>b[style*="font-size:16px"]{font-weight:600!important;line-height:22px!important}
 .ant-t>span,.opt-row{font-weight:400!important}
+/* Varios pisos por cuenta (1.0.40) */
+.pisos-l{display:flex;flex-direction:column;gap:8px}
+.pisos-l .piso-op{width:100%;background:#fff;border:1px solid var(--pl);border-radius:16px;text-align:left;font:inherit;color:var(--pink);min-height:64px}
+.pisos-l .piso-op+.piso-op{border-top:1px solid var(--pl)}
+.pisos-l .piso-op.on{background:var(--bs);border:1.5px solid var(--b);padding:11.5px 15.5px}
+.pisos-l .piso-op.on .n{color:var(--b)}
+.pisos-l .piso-op .chv{color:var(--pm);display:flex}
+.pisos-l .piso-op .ok{color:var(--b);display:flex}
+.pisos-max{text-align:center;margin:-4px 0 0}
 
 /* App real (no maqueta): sin marco de teléfono ni barra de estado simulada */
 .sb,.hi{display:none}
@@ -2147,6 +2157,39 @@ button.avs {
 @media (max-width:479.98px){body{background:#F6F6FB;display:block}.ph{max-width:none}}
 /* Ordenador (>= 480px): centrada, máx. 430px de ancho y alto de la ventana */
 @media (min-width:480px){body{background:#ECECF4}.ph{box-shadow:0 0 0 1px #DFDFEA,0 20px 50px -20px rgba(30,30,70,.25)}}
+/* Ordenador ancho (1.0.40): la app se ve dentro de un iPhone, sobre fondo pizarra, con logo y QR para abrirla en el móvil */
+.desk{display:none}
+@media (min-width:900px) and (min-height:640px) and (hover:hover) and (pointer:fine){
+body{background:radial-gradient(120% 90% at 25% 15%,#3A6A9C 0%,#2F5B8A 45%,#244A70 100%);display:flex;align-items:center;justify-content:center;gap:96px;padding:32px;overflow:auto}
+.desk{display:flex;flex-direction:column;gap:24px;width:340px;color:#fff;-webkit-font-smoothing:antialiased}
+.desk .dl{width:64px;height:64px;border-radius:18px;background:#fff;color:#2F5B8A;display:flex;align-items:center;justify-content:center;position:relative}
+.desk .dl svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.desk .dl::after{content:"";position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#C9861A;border:3px solid #2F5B8A}
+.desk h1{margin:0;font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.02em}
+.desk .dt{margin:-16px 0 0;font-size:20px;line-height:26px;color:#DEE5EC}
+.desk .dq{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px;border-radius:20px;background:rgba(255,255,255,.1)}
+.desk .qr{flex:none;width:112px;height:112px;padding:8px;border-radius:12px;background:#fff}
+.desk .qr svg{display:block;width:100%;height:100%}
+.desk .dq p{margin:0;font-size:16px;line-height:22px;color:#fff}
+.ph{width:390px!important;max-width:none!important;flex:none;height:min(844px,calc(100vh - 64px))!important;max-height:none!important;margin:0;border-radius:54px;transform:none!important;box-shadow:0 0 0 11px #14161F,0 0 0 13px #4A4E5C,0 40px 80px -24px rgba(0,0,0,.55)!important}
+.ph::before{height:47px}
+.ph::after{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:13;pointer-events:none}
+.sb{display:flex}
+.hi{display:block}
+.scr{top:47px}
+.splash{top:0}
+.tabs{height:84px;padding-bottom:24px}
+.fab{bottom:104px}
+.fade{bottom:84px}
+.scr.wt{padding-bottom:190px}
+.scr:not(.wt){padding-bottom:40px}
+.scr.wt.pf{padding-bottom:112px}
+.scr.nv{padding-bottom:120px}
+.toast{top:52px}
+.sheet{padding-bottom:40px}
+.nfoot{padding-bottom:34px}
+.zoom .zx{top:59px}
+}
 </style>
 </head>
 <body>
@@ -2160,7 +2203,7 @@ button.avs {
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-belloff" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-belloff" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
@@ -2180,6 +2223,7 @@ button.avs {
 <symbol id="i-sb" viewBox="0 0 66 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1C1E2E"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1C1E2E"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1C1E2E"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1C1E2E"/><rect x="38" y=".5" width="24" height="11" rx="3.5" fill="none" stroke="#1C1E2E" stroke-opacity=".4"/><rect x="40" y="2.5" width="18" height="7" rx="2" fill="#1C1E2E"/><rect x="63.5" y="4" width="1.6" height="4" rx=".8" fill="#1C1E2E" fill-opacity=".4"/></symbol>
 </svg>
 
+<aside class="desk" aria-label="PisoClaro en el ordenador"><div class="dl" aria-hidden="true"><svg><use href="#i-logo"/></svg></div><h1>PisoClaro</h1><p class="dt">Los gastos del piso, claros.</p><div class="dq"><div class="qr" id="qr" role="img" aria-label="Código QR para abrir PisoClaro en el móvil"></div><p>Escanea el código con la cámara del móvil para abrir PisoClaro y añadirla a tu pantalla de inicio.</p></div></aside>
 <div class="ph" id="phone"></div>
 <script src="firebase-config.js"></script>
 <script type="module" src="app.js"></script>
